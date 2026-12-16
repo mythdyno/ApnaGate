@@ -1,0 +1,17 @@
+# Visual Studio / C# (.NET)
+.vs/
+bin/
+obj/
+*.user
+*.suo
+appsettings.Development.json
+
+# Node / React (UI)
+node_modules/
+dist/
+.env
+.env.local
+
+# Uploaded audio/images during local dev
+backend/ApnaGate.Api/wwwroot/uploads/*
+!backend/ApnaGate.Api/wwwroot/uploads/.gitkeep
