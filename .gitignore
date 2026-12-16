@@ -1,17 +1,25 @@
+# Excluded database folder
+database/
+
 # Visual Studio / C# (.NET)
 .vs/
-bin/
-obj/
+api/bin/
+api/obj/
 *.user
 *.suo
-appsettings.Development.json
+*.userosscache
+*.sln.docstates
+api/appsettings.Development.json
 
 # Node / React (UI)
-node_modules/
-dist/
-.env
-.env.local
+web/node_modules/
+web/dist/
+web/.env
+web/.env.local
+web/.env.*.local
 
 # Uploaded audio/images during local dev
-backend/ApnaGate.Api/wwwroot/uploads/*
-!backend/ApnaGate.Api/wwwroot/uploads/.gitkeep
+api/wwwroot/audio/*
+!api/wwwroot/audio/.gitkeep
+api/wwwroot/uploads/*
+!api/wwwroot/uploads/.gitkeep
