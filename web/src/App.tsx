@@ -1,122 +1,155 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { CaretakerDashboard } from "./components/CaretakerDashboard";
+import { SeniorDashboard } from "./components/SeniorDashboard";
+import { SocietyOpsDashboard } from "./components/SocietyOpsDashboard";
+import {
+  DUMMY_USERS,
+  INITIAL_CARETAKER_STATUS,
+  INITIAL_POSTS,
+  SOCIETY_INFO,
+} from "./data/mockBuildingData";
+import type { CaretakerStatus, PostType, SocietyPost } from "./types/apnagate";
+import { UserSwitcher } from "./components/UserSwitcher";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [currentUserId, setCurrentUserId] = useState(DUMMY_USERS[0].userId);
+  const [posts, setPosts] = useState<SocietyPost[]>(INITIAL_POSTS);
+  const [caretakerStatus, setCaretakerStatus] = useState<CaretakerStatus>(
+    INITIAL_CARETAKER_STATUS,
+  );
+  const [bannerMessage, setBannerMessage] = useState<string | null>(null);
+
+  const currentUser =
+    DUMMY_USERS.find((u) => u.userId === currentUserId) ?? DUMMY_USERS[0];
+
+  function handleCreatePost(
+    postType: PostType,
+    title: string,
+    details: string,
+    locationSpot?: string,
+  ) {
+    const newPost: SocietyPost = {
+      postId: `p-${Date.now()}`,
+      societyId: SOCIETY_INFO.societyId,
+      authorId: currentUser.userId,
+      authorName: currentUser.fullName,
+      flatNo: currentUser.flatNo,
+      postType,
+      title,
+      details,
+      locationSpot,
+      status: "open",
+      participants: postType === "recreation" ? [currentUser.userId] : [],
+      createdAt: new Date().toISOString(),
+    };
+    setPosts((prev) => [newPost, ...prev]);
+    setBannerMessage(`Posted "${title}" to ${SOCIETY_INFO.name}.`);
+  }
+
+  function handleToggleJoin(postId: string) {
+    setPosts((prev) =>
+      prev.map((post) => {
+        if (post.postId !== postId) return post;
+        const exists = post.participants.includes(currentUser.userId);
+        return {
+          ...post,
+          participants: exists
+            ? post.participants.filter((id) => id !== currentUser.userId)
+            : [...post.participants, currentUser.userId],
+        };
+      }),
+    );
+  }
+
+  function handleAcceptHelp(postId: string) {
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.postId === postId ? { ...post, status: "accepted" } : post,
+      ),
+    );
+    setBannerMessage(`Accepted task by ${currentUser.fullName}.`);
+  }
+
+  function handleResolvePost(postId: string) {
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.postId === postId ? { ...post, status: "completed" } : post,
+      ),
+    );
+  }
+
+  function handleTriggerUrgent() {
+    handleCreatePost(
+      "urgent",
+      "Urgent Help Requested",
+      `${currentUser.fullName} (Flat ${currentUser.flatNo}) requested immediate help.`,
+    );
+    setBannerMessage(
+      "Urgent alert sent to linked family, approved contacts, and gate desk.",
+    );
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <main className="app-shell">
+      <nav className="top-bar">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+          <strong>ApnaGate</strong> · {SOCIETY_INFO.name}
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <UserSwitcher
+          users={DUMMY_USERS}
+          currentUserId={currentUserId}
+          onSelectUser={setCurrentUserId}
+        />
+      </nav>
 
-      <div className="ticks"></div>
+      {bannerMessage && <div className="banner">{bannerMessage}</div>}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {currentUser.role === "senior" && (
+        <SeniorDashboard
+          currentUser={currentUser}
+          caretakerStatus={caretakerStatus}
+          posts={posts}
+          onCreatePost={handleCreatePost}
+          onToggleJoin={handleToggleJoin}
+          onTriggerUrgent={handleTriggerUrgent}
+        />
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {currentUser.role === "caretaker" && (
+        <CaretakerDashboard
+          currentUser={currentUser}
+          status={caretakerStatus}
+          onToggleDuty={() =>
+            setCaretakerStatus((prev) => ({
+              ...prev,
+              isOnDuty: !prev.isOnDuty,
+            }))
+          }
+          onToggleChecklist={(field) =>
+            setCaretakerStatus((prev) => ({ ...prev, [field]: !prev[field] }))
+          }
+          onMarkAbsent={() => {
+            setCaretakerStatus((prev) => ({ ...prev, isOnDuty: false }));
+            setBannerMessage(
+              "Absence flagged for family and volunteer backup queue.",
+            );
+          }}
+        />
+      )}
+
+      {(currentUser.role === "member" ||
+        currentUser.role === "volunteer" ||
+        currentUser.role === "admin") && (
+        <SocietyOpsDashboard
+          currentUser={currentUser}
+          users={DUMMY_USERS}
+          posts={posts}
+          caretakerStatus={caretakerStatus}
+          onAcceptHelp={handleAcceptHelp}
+          onToggleJoin={handleToggleJoin}
+          onResolvePost={handleResolvePost}
+        />
+      )}
+    </main>
+  );
 }
-
-export default App

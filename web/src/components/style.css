@@ -1,0 +1,371 @@
+/* ApnaGate — Single-file stylesheet (style.css) */
+
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --navy: #1b365d;
+  --teal: #1f6f6a;
+  --teal-hover: #175753;
+  --urgent: #b91c1c;
+  --urgent-hover: #991b1b;
+  --banner-bg: #e6f4f1;
+  --banner-border: #1f6f6a;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+
+  --space-shell: 20px;
+  --space-section: 16px;
+  --space-card-pad: 18px 20px;
+  --space-field: 10px;
+  --slot-spot-height: 62px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+}
+
+/* App Shell & Top Bar */
+.app-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-shell);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+.top-bar,
+.banner,
+.card,
+.senior-header,
+.urgent-row,
+.feed-list,
+.ops-grid {
+  margin: 0;
+}
+
+.user-switcher {
+  position: relative;
+  min-width: 280px;
+}
+
+.user-switcher-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+.user-switcher-btn:hover,
+.user-switcher-btn:focus-visible {
+  background: var(--surface-muted);
+  color: var(--navy);
+}
+
+.user-switcher-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 30;
+  display: grid;
+  gap: 4px;
+}
+
+.user-switcher-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-weight: 500;
+}
+
+.user-switcher-item:hover,
+.user-switcher-item:focus-visible {
+  background: #e2e8f0;
+  color: var(--navy);
+}
+
+.user-switcher-item.is-active {
+  background: var(--banner-bg);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.banner {
+  background: var(--banner-bg);
+  color: var(--text);
+  border-left: 5px solid var(--banner-border);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Cards & Shared Controls */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-card-pad);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-field);
+}
+
+.card h2,
+.card h3,
+.card h4 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-field);
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #e2e8f0;
+}
+
+button.is-selected {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.btn-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--teal-hover);
+}
+
+.btn-urgent {
+  width: 100%;
+  background: var(--urgent);
+  border-color: var(--urgent);
+  color: #ffffff;
+  font-size: 1.1rem;
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+
+.btn-urgent:hover {
+  background: var(--urgent-hover);
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: var(--space-field);
+  background: var(--surface);
+  color: var(--text);
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-field);
+  margin: var(--space-field) 0;
+  cursor: pointer;
+}
+
+/* Senior Mode (High-Contrast, Large Tap Targets) */
+.senior-mode {
+  font-size: 1.15rem;
+}
+
+.senior-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.senior-header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  color: var(--navy);
+}
+
+.status-pill {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Constant 3-column post-type row in Senior Mode */
+.type-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-field);
+}
+
+.type-buttons button {
+  min-height: 52px;
+}
+
+.senior-mode button,
+.senior-mode input[type="text"],
+.senior-mode textarea {
+  font-size: 1.12rem;
+  padding: 12px 16px;
+}
+
+/* Constant height slot whether Spot input is active or hidden */
+.spot-field-slot {
+  min-height: var(--slot-spot-height);
+  display: flex;
+  align-items: stretch;
+}
+
+.spot-field-slot input {
+  margin: 0;
+  width: 100%;
+}
+
+.spot-input.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.feed-list {
+  display: grid;
+  gap: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.post-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Society Member, Volunteer & Admin Grid */
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-section);
+  align-items: stretch;
+}
+
+.ops-grid > .card {
+  height: 100%;
+}
+
+.post-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.post-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.post-row button {
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .top-bar select,
+  .user-switcher {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .type-buttons {
+    grid-template-columns: 1fr;
+  }
+}
